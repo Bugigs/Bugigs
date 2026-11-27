@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Bugigattolo - Menu</title>
+    <style>
+
+h2.category-title {
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* freccina che gira quando si apre */
+h2.category-title::after {
+    content: "▾";
+    transition: transform 0.3s;
+}
+h2.category-title.aperto::after {
+    transform: rotate(180deg);
+}
+
+/* nasconde la scheda */
+.nascosto {
+    display: none !important;
+}
+
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --accent-color: #d4af37;
+            --text-color: #f5f5f5;
+            --text-muted: #b0b0b0;
+        }
+	
+	@font-face
+
+	{
+		font-family: 'fontBugigs'; 
+		src: url('BugigFont') format('ttf');
+		font-weight: normal;
+       		font-style: normal;
+	}
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        header {
+            text-align: center;
+            padding: 12rem 6rem;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('bugigslogo.png') center/cover;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+	
+	.FontBugigattolo
+	{
+	  color: var(--accent-color);
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+	    font-family: 'fontBugigs', BugigFont; 
+	}
+	
+	
+        .logo {
+            max-width: 180px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            margin: 0;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+	    font-family: 'fontBugigs', BugigFont; 
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1.5rem;
+	 
+  	   
+        }
+ .wide-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1.5rem;
+	 }
+
+        .category-title {
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--accent-color);
+            padding-bottom: 0.3rem;
+            margin-top: 2rem;
+            font-size: 1.4rem;
+        }
+
+	.category-title-left {
+      color: var(--accent-color);
+    border-bottom: 1px solid var(--accent-color);
+    padding-bottom: 0.6rem;
+    font-size: 1.4rem;
+    text-align: left;
+    margin: 0;	
+	padding-top: 30px;	
+	padding-left: 420px;
+       	 }
+
+
+        .menu-item {
+            background-color: var(--card-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .item-info {
+            flex-grow: 1;
+            padding-right: 1rem;
+        }
+
+        .item-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .item-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-top: 0.3rem;
+        }
+
+        .item-price {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+/* Immagini sempre dentro la scheda, su qualsiasi schermo */
+.birraimg {
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;      /* tiene l'immagine quadrata, come i 300x300 di prima */
+    object-fit: contain;
+}
+.item-info {
+    min-width: 0;             /* permette al testo di restringersi invece di sforare */
+}
+
+/* Solo schermi stretti (telefoni) */
+@media (max-width: 600px) {
+
+    /* meno spazio perso nei livelli annidati */
+    .wide-container,
+    .container {
+        padding: 0.5rem;
+    }
+
+    /* titoli più piccoli */
+    .category-title {
+        font-size: 1.1rem;
+        margin-top: 1.2rem;
+    }
+    .FontBugigattolo {
+        font-size: 1.1rem;
+    }
+
+    /* scheda in colonna: testo sopra, prezzo sotto */
+    .menu-item {
+        flex-direction: column; 
+        align-items: flex-start;
+        padding: 0.8rem;
+    }
+    .item-info {
+        padding-right: 0;
+        width: 100%;
+    }
+    .item-price {
+        margin-top: 0.5rem;
+    }
+
+    /* immagine centrata e non enorme */
+    .birraimg {
+        display: block;
+        margin: 0.5rem auto;
+        max-width: 220px;
+    }
+
+    .item-desc {
+        font-size: 0.95rem;
+    }
+}
+.rosso { --accent-color: #c0392b; }
+.verde { --accent-color: #27ae60; }
+.blu   { --accent-color: #2980b9; }
+.bianco   { --accent-color: #ffffff; }
+.rosato   { --accent-color: hsl(327, 100%, 50%); }
+    </style>
+</head>
+
+<body>
+
+<img height="50%" width= "100%" src = "bugigslogo.png"> 
+<div class = "wide-container">
+    <h2 class="category-title FontBugigattolo" >BIRRE</h2>
+	<div class = "wide-container">
+	<h2 class = "category-title verde FontBugigattolo">CHI É BIRRA SALENTO?  </h2>
+	<div class = "wide-container item-desc FontBugigattolo"> <p>i fili della storia della nostra famiglia si rinnodano qui. nel convivio giocoso 
+        di un brindisi con birras salento. in ogni bicchiere, in ogni sorso, nella schiuma morbida ci sono le spighe dell'orzo e i sentori dei luppoli 
+        cresciuti a due passi da qui e coccolati dalla sapienza dei nostri contadini. 
+        il lavoro e i sogni di ognuno di noi diventati un birrificio artigianale argricolo a km0. ora il nostro orzo continua il suo viaggio 
+        nella malteria, che abbiamo a pochi passi dal birrificio, dove ogni chicco é trasformato con cura e passione. la gioia di tornare a casa saopendo di averne fatto la casa di tutti voi. </p>
+    
+
+        <p>The threads of our family's history are tied togeheter here, in the joyful gathering of a toast with birra salento. in every glass and sip,
+         in the soft foam, there are the ears of barley and the aromas of hops grown just a stone's throw away. nurtured by the wisdom of our farmers,
+          time, work and dreams of ueach of us are turned into a a craft agricoltural brewery. the barley now finally continues its local journey in our malthouse, 
+          which is just a short walk from the brewery, where each grain is transformed with utmost care and passion. The joy of coming home knowing we've made it a home for all of you!
+          </p>
+    </div>
+
+	
+
+    <div class="container">
+        <h2 class="category-title FontBugigattolo">NUDA E CRUDA 50CL</h2>
+        
+        <div class="menu-item">
+            <div class="item-info">
+                <div class="item-name FontBugigattolo">BIHEMIAN PILS IN DOPPIA DECOZIONE 50CL</div>
+                <div class="item-desc"> Birra in stile bohemian pilsner dal colore dorato intenso prodotta con doppia decozione, un processo che esalta i sapori del malto e conferisce un corpo pieno. Nuda e Cruda offre un equilibro perfetto tra dolcezza e amarezza con sentori di caramello e una luppolatura da saaz decisa</div> <br> 
+
+<img src= "nudaecruda.png" class = "birraimg item-price">
+
+<div class="item-desc"> A bohemian pitsner-style beer with a deep golder colorm brewed using a double decotion process that enhances the malt flavors and creates a full-bodied profile. Nuda & cruda offers a perfect balance of sweetness and butterness, with caramel notes and a disrinctive bitter character provoked by saaz hops. </div> <br>
+
+            </div>
+        <div class="item-price">€ 6,00</div>
+	<div> </div> <br>
+	
+        </div>
+<h2 class = "category-title FontBugigattolo">  AGRICOLA AMBRATA 50CL </h2>
+        <div class="menu-item">
+            <div class="item-info">
+                <div class="item-name FontBugigattolo">RED LAGER 50CL</div>
+                <div class="item-desc">Birra di origine tedesca caratterizzata da pronunciati toni maltati. il colore va dall'ambrato carico al ramato scuro, con una schiuma color avorio. il malto le conferisce note di crosta di pane, caramello e frutta secca con prugna sul finale. Birra strutturata ma al contempo facile da bere.</div> <br>
+<img src= "ambrata.png" class = "birraimg item-price">
+
+<div class="item-desc">
+ A German-syle beer with pronounced malty notes. its color ranges from deep amber to dark copper, with an ivory-colored foam. The malt gives its flavors of bread crust, caramel and dried fruit, with a hint of plum on the finish. A well-structured beer, yet easy to drink </div> <br>
+            </div>
+            <div class="item-price">€ 6,00</div>
+		
+		
+        </div>
+
+        <h2 class="category-title FontBugigattolo">AGRICOLA 50CL</h2>
+
+        <div class="menu-item">
+            <div class="item-info">
+                <div class="item-name FontBugigattolo">HELLES 50CL</div>
+                <div class="item-desc"> birra di colore oro chiaro in stile helles in bassa fermentazione. la Agricola si caratterizza per una bianca schiuma compatta, un cortpo rotondo ed un amaro ben bilanciato. Compagna ideale di qualsiasi momento della </div> <br>
+<img src= "agricola.png" class = "birraimg item-price">
+<div class="item-desc">
+ Agricola is a light golden-colored Helles-style lager, faturing a dense white foam, a smooth body and a well-balanced bitterness. its the pefect choice for any time of day</div> <br>
+            </div>
+            <div class="item-price">€ 5,00</div>
+        </div>
+	<h2 class = "category-title FontBugigattolo"> FRESCA 50CL </h2>
+        <div class="menu-item">
+            <div class="item-info">
+                <div class="item-name FontBugigattolo">BLANCHE 50CL</div>
+                <div class="item-desc">Frescha richiama le birre bianche di frumento, con schiuma compatta e cremosa, colore chiaro opalescente e profumi intensi, bilanciata nel gusto da una leggerissima speziatura che rgala al palato una freschezza naturale. </div>
+<img src= "fresca.png" class = "birraimg item-price">
+<div class="item-desc">Fresca reminds of the wheat pale ales, with a compact and creamy head, an opalescent color and intense smell, its flavor is balanced by a subtle spiciness that offers the palate a natural freshness.  </div> <br>
+            </div>
+            <div class="item-price">€ 6,00</div>
+        </div>
+<h2 class = "category-title FontBugigattolo"> LAGUNA BEACH 33CL </h2>
+<div class = "menu-item"> 
+<div class = "item-info"> 
+	<div class = "item-name FontBugigattolo"> AMERICAN IPA 33CL </div>
+	<div class = "item-desc"> American ipa dal colore dorato. Al naso non invadente, al palato si presenta con un ingresso maltato ed un'esplosione sensoriale di agrumi e frutta esotica. Amaro deciso e rotondo. Corpo medio e alta beverinitá, equilibrata e stuzzicante con finale secco. </div> <br> 
+
+<img src= "laguna.png" class = "birraimg item-price">
+
+<div class="item-desc"> An American IPA with a colgen color, mild on the nose and a malty start. it delivers a burst of citrus and tropical fruit flavors, with a strong yet smiith bitterness. medium body, super drinkable, balanced and finishing with a crisp, dry bite. Perfect for a sip or two... or three!</div> <br>
+</div>
+<div class = "item-price"> €5,00 </div> 
+
+</div>
+
+
+<h2 class = "category-title FontBugigattolo"> IGEA 33CL  </h2>
+<div class = "menu-item"> 
+<div class = "item-info"> 
+	<div class = "item-name FontBugigattolo"> GOLDEN ALE 33CL </div>
+	<div class = "item-desc"> Golden ale dal colore dorato brillante, altamente digerivile e fresca. la Bevuta é facile e piacevole, un iniziale tono maltato sfocia in una sensuale freschezza agrumata data dai luppoli inglesi ed americani, dalle nostre spezie. SENZA GLUTINE! </div> <br> 
+
+<img src= "igea.png" class = "birraimg item-price">
+
+<div class="item-desc">A golden Ale with a bright goldencolor. highly digestible and refreshing. the taste is easy and enjoyable with an initial malty note that leads into a sensual citrus freshness from the english american hops, along with our spices. GLUTEN FREE!</div> <br>
+</div>
+<div class = "item-price"> €6,00 </div> 
+
+</div>
+
+</div>
+
+
+
+
+    
+</div>
+
+
+
+
+
+<h2 class="category-title FontBugigattolo">VINI </h2>
+	<div class = "wide-container">
+	<h2 class = "category-title bianco FontBugigattolo">VINI BIANCHI </h2>
+	<div class = "wide-container item-desc FontBugigattolo">
+
+           <div class="container">
+        <h2 class="category-title FontBugigattolo bianco">Falanghina Frizzante (Cantina di Solopaca)</h2>
+        
+        <div class="menu-item">
+            <div class="item-info">
+                <div class="item-desc"><p> GRADAZIONE: 11,5% </p>
+                                       <p> TEMPERATURA DI SERVIZIO:  7-9 C </p> 
+                                       <p> ALLERGENI: contiene sulfiti</p>
+                                       <p> TIPO: Frizzante</p>
+                                       <p> PRODOTTO: solopaca, sannio (benevento, campania)</p>
+                                       </div>
+
+<img src= "falanghina.png" class = "birraimg item-price">
+
+            </div>
+        <div class="item-price">€ 0,00</div>
+	<br>
+	
+        </div>
+<h2 class = "category-title FontBugigattolo bianco">Falanghina del Sannio DOC (Cantina di Solopaca) </h2>
+        <div class="menu-item">
+            <div class="item-info">
+                <div class="item-desc"> 
+                    <p> GRADAZIONE: 13,5%</p>
+                    <p> TEMPERATURA DI SERVIZIO: 9-10 C</p>
+                    <P> ALLERGENI: contiene solfiti</P>
+                    <p> TIPO: Fermo</p>
+                    <p> PRODOTTO: solopaca, sannio (benevento, campania)</p>
+                    </div>
+                    
+<img src= "falanghinadelsannio.png" class = "birraimg item-price">
+
+            </div>
+            <div class="item-price">€ 0,00</div>
+            
+        </div>
+        <h2 class="category-title FontBugigattolo bianco">Fiano Sannio DOC (Cantina di Solopaca)</h2>
+
+        <div class="menu-item">
+            <div class="item-info">
+               
+                <div class="item-desc">
+                    <p> GRADAZIONE: 13,5% </p> 
+                    <p> TEMPERATURA DI SERVIZIO: 9-10 C </p>
+                    <p> ALLERGENI: contiene solfiti </p>
+                    <p> TIPO: Fermo</p>
+                    <p> PRODOTTO: Solopaca, Sannio (benevento, campania) </p>
+                
+                </div> <br>
+<img src= "fianosannio.png" class = "birraimg item-price"> 
+<br>
+            </div>
+            <div class="item-price">€ 0,00</div>
+        </div>
+	<h2 class = "category-title FontBugigattolo bianco"> Greco sannio DOC (Cantina di Solopaca) </h2>
+        <div class="menu-item">
+            <div class="item-info">
+               
+                <div class="item-desc">
+                      <p> GRADAZIONE: 12,5% - 13% </p> 
+                    <p> TEMPERATURA DI SERVIZIO:  9-10 C</p>
+                    <p> ALLERGENI: Contiene solfiti </p>
+                    <p> TIPO: Fermo</p>
+                    <p> PRODOTTO: Solopaca, Sannio (benevento, Campania) </p>
+                </div>
+<img src= "grecosannio.png" class = "birraimg item-price">
+ <br>
+            </div>
+            <div class="item-price">€ 0,00</div>
+        </div>   
+    </div>
+</div>
+
+
+<h2 class = "category-title rosso FontBugigattolo ">VINI ROSSI </h2>
+	<div class = "wide-container item-desc FontBugigattolo">
+
+           <div class="container">
+        <h2 class="category-title FontBugigattolo rosso"> Aglianico Sannio DOC (Cantina di solopaca)</h2>
+        
+        <div class="menu-item">
+            <div class="item-info">
+           
+                <div class="item-desc"> 
+                    <p> GRADAZIONE: 13% </p> 
+                    <p> TEMPERATURA DI SERVIZIO: 16-18 C </p>
+                    <p> ALLERGENI: contiene solfiti</p>
+                    <p> TIPO: Fermo </p>
+                    <p> PRODOTTO: Solopaca, Sannio (Benevento, Campania)</p>
+                </div> <br> 
+
+<img src= "aglianico.png" class = "birraimg item-price">
+
+<br>
+
+            </div>
+        <div class="item-price">€ 0,00</div>
+	<div> </div> <br>
+	
+        </div>
+<h2 class = "category-title FontBugigattolo rosso">  Rosso Beneventano IGP (Cantina di Solopaca)</h2>
+        <div class="menu-item">
+            <div class="item-info">
+                    <p> GRADAZIONE: 12% </p> 
+                    <p> TEMPERATURA DI SERVIZIO: 16-18 C </p>
+                    <p> ALLERGENI: contiene solfiti </p>
+                    <p> TIPO: Fermo (Da uve rosse del Beneventano)</p>
+                    <p> PRODOTTO: Provincia di Benevento, campania</p>
+                 <br>
+<img src= "beneventano.png" class = "birraimg item-price">
+
+ <br>
+            </div>
+            <div class="item-price">€ 0,00</div>
+		
+		
+        </div>
+
+        <h2 class="category-title FontBugigattolo rosso">Lettere Penisola Sorrentina DOP (Antiche Radici)</h2>
+
+        <div class="menu-item">
+            <div class="item-info">
+       
+                <div class="item-desc">
+                    <p> GRADAZIONE: 10,5% - 11,5%</p> 
+                    <p> TEMPERATURA DI SERVIZIO: 8-10 C</p>
+                    <p> ALLERGENI: contiene solfiti </p>
+                    <p> TIPO: Frizzante Naturale</p>
+                    <p> PRODOTTO: Penisola Sorrentina, Zona Lettere (Napoli, Campania)</p>
+                    <br>
+<img src= "lettere.png" class = "birraimg item-price">
+ <br>
+            </div>
+            <div class="item-price">€ 0,00</div>
+        </div>
+	<h2 class = "category-title FontBugigattolo"> Nuance Taurasi DOCG </h2>
+        <div class="menu-item">
+            <div class="item-info">
+              
+                <div class="item-desc">
+
+                    <p> GRADAZIONE:  14% - 14,5%</p> 
+                    <p> TEMPERATURA DI SERVIZIO: 16 - 18 C </p>
+                    <p> ALLERGENI: contiene solfiti </p>
+                    <p> TIPO: Rosso Strutturato (100% Aglianico / Invecchiato in legno)</p>
+                    <p> PRODOTTO: Irpinia / Provincia di avellino, campania </p>
+                </div>
+<img src= "taurasi.png" class = "birraimg item-price">
+ <br>
+            </div>
+            <div class="item-price">€ 0,00</div>
+        </div>
+
+        
+    </div>
+
+
+
+    
+</div>
+</div>
+ 
+	<h2 class = "category-title bianco FontBugigattolo rosato">VINI ROSATI </h2>
+	<div class = "wide-container item-desc FontBugigattolo">
+
+           <div class="container">
+        <h2 class="category-title FontBugigattolo rosato">Vino Rosato Alghero Doc Sella & Mosca</h2>
+        
+        <div class="menu-item">
+            <div class="item-info">
+                <div class="item-desc">
+                      <p> GRADAZIONE:  12%</p> 
+                    <p> TEMPERATURA DI SERVIZIO: 11-13 C </p>
+                    <p> ALLERGENI: contiene solfiti</p>
+                    <p> TIPO: Rosato Fermo</p>
+                    <p> PRODOTTO: Alghero, Provincia di Sassari</p>
+                                    
+                                    </div> <br> 
+                                       
+                                       <img src= "alghero.png" class = "birraimg item-price">
+                                       </div>
+                                        <div class="item-price">€ 0,00</div>
+	<br>
+	</div>
+    </div>
+    </div>
+                                    
+               
+                                   
+                                    
+                                      
+                   </div>                    
+
+
+                                       
+
+
+
+
+      
+        <footer>Il Bugigattolo • Birra Salento • Indirizzo: Via Ancona, 2 - 73045 Leverano (LE), Puglia
+		• Contatti: Telefono: 0832 925196 </footer> 
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('h2.category-title').forEach(function (titolo) {
+            var scheda = titolo.nextElementSibling;
+            if (!scheda) return;
+
+            scheda.classList.add('nascosto');
+
+            titolo.addEventListener('click', function () {
+                scheda.classList.toggle('nascosto');
+                titolo.classList.toggle('aperto');
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
